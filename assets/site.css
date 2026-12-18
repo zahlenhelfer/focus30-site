@@ -2,17 +2,17 @@
    System fonts only, so the site makes no requests to other servers. */
 
 :root {
-  --paper: #eef1f6;
-  --surface: #ffffff;
-  --ink: #1c2233;
-  --ink-soft: #545d72;
-  --line: #d3d9e4;
+  --paper: light-dark(#eef1f6, #1c2233);
+  --surface: light-dark(#ffffff, #252c40);
+  --ink: light-dark(#1c2233, #f2f4f8);
+  --ink-soft: light-dark(#545d72, #aab2c4);
+  --line: light-dark(#d3d9e4, #363f57);
   --done: #22d98a;
   --done-ink: #062a1a;
   --gold: #e0a600;
-  --gold-wash: #f6e7b8;
-  --upcoming: #dfe4ed;
-  --focus: #2f6fdf;
+  --gold-wash: light-dark(#f6e7b8, #4a3f1c);
+  --upcoming: light-dark(#dfe4ed, #2c344b);
+  --focus: light-dark(#2f6fdf, #7aa7ff);
 
   --display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -20,18 +20,9 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1c2233;
-    --surface: #252c40;
-    --ink: #f2f4f8;
-    --ink-soft: #aab2c4;
-    --line: #363f57;
-    --gold-wash: #4a3f1c;
-    --upcoming: #2c344b;
-    --focus: #7aa7ff;
-  }
-}
+/* The header switch pins one scheme; without it the system setting decides. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -66,6 +57,24 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-r
 }
 .brand img { width: 2.5rem; height: 2.5rem; border-radius: 22%; }
 .lang { font-size: 0.9375rem; color: var(--ink-soft); }
+.bar-end { display: flex; align-items: center; gap: 1rem; }
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.theme[hidden] { display: none; }
+.theme:hover { color: var(--ink); }
+.theme:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.theme svg { width: 1.25rem; height: 1.25rem; }
+.theme[aria-pressed="true"] .moon, .theme[aria-pressed="false"] .sun { display: none; }
 
 /* Hero: the copy on the left, a 30-day run filling up on the right. */
 .hero {
